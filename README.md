@@ -42,6 +42,16 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Tools & Multi-Format Artifacts
+
+| Tool / Layer | Artifact | Purpose |
+| --- | --- | --- |
+| **BA / PM Deliverables** | [`templates/sample_brd_output.md`](templates/sample_brd_output.md) | Finished sample BRD with citations, User Stories, RAID log, Conflicts & RACI |
+| **Jira / Excel CSV** | [`templates/jira_backlog_export.csv`](templates/jira_backlog_export.csv) | Ready-to-import Jira story backlog with Gherkin acceptance criteria |
+| **HTML/CSS/JS Viewer** | [`docs/index.html`](docs/index.html) | Interactive tabbed BRD, RAID, Conflict & RACI governance viewer (GitHub Pages ready) |
+| **Jupyter Notebook** | [`notebooks/rag_evaluation_analysis.ipynb`](notebooks/rag_evaluation_analysis.ipynb) | Hybrid RAG evaluation walkthrough (Hit@3 & MRR) |
+| **Python / Streamlit / CI** | `src/`, `app.py`, `evals/`, `Dockerfile`, `.github/workflows/ci.yml` | BM25 + TF-IDF + RRF retriever, conflict detector, unit tests, containerized app |
+
 ## Project Structure
 
 ```text
@@ -50,10 +60,15 @@ brd-project-intel-rag/
 ├── data/sample_docs/
 │   ├── compliance_policy.md
 │   └── fintech_onboarding_notes.md
+├── docs/index.html
 ├── evals/run_rag_eval.py
+├── notebooks/rag_evaluation_analysis.ipynb
 ├── src/
 │   ├── brd_generator.py
 │   └── hybrid_rag.py
+├── templates/
+│   ├── jira_backlog_export.csv
+│   └── sample_brd_output.md
 ├── tests/test_brd_rag.py
 ├── app.py
 ├── Dockerfile

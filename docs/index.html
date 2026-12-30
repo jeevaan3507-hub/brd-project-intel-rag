@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BRD & Project Governance RAG — Interactive Viewer</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --accent:#22c55e; --warn:#ef4444; --text:#f1f5f9; --muted:#94a3b8; }
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:24px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  p.sub { margin:0 0 20px; color:var(--muted); }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  button { background:#1e293b; color:var(--text); border:1px solid #334155; padding:8px 14px; border-radius:8px; cursor:pointer; }
+  button.active { background:var(--accent); color:#052e16; font-weight:700; border-color:var(--accent); }
+  .card { background:var(--card); border-radius:12px; padding:18px; border:1px solid #334155; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:8px 10px; border-bottom:1px solid #334155; text-align:left; }
+  th { color:var(--muted); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; background:#334155; }
+  .alert { border-left:4px solid var(--warn); background:#2a1720; padding:12px 16px; border-radius:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BRD &amp; Project Governance RAG Viewer</h1>
+  <p class="sub">Generated sample output for <strong>Enterprise Onboarding Portal Redesign</strong> · Hit@3: 100% · MRR: 0.95</p>
+  <div class="tabs">
+    <button class="active" onclick="show('brd', this)">BRD &amp; Requirements</button>
+    <button onclick="show('raid', this)">RAID Log</button>
+    <button onclick="show('conflicts', this)">Stakeholder Conflicts</button>
+    <button onclick="show('raci', this)">RACI Matrix</button>
+  </div>
+  <div id="content"></div>
+</div>
+<script>
+const D = {"title": "Enterprise Onboarding Portal Redesign", "objectives": [{"req_id": "OBJ-01", "category": "Objective", "statement": "We must cut average enterprise customer onboarding time from 21 days down to 10 days by Q2 2027.", "priority": "High", "citation": "fintech_onboarding_notes.md#C03"}, {"req_id": "OBJ-02", "category": "Objective", "statement": "Target self-service completion rate should reach at least 75% of new mid-market accounts without manual ops intervention.", "priority": "High", "citation": "fintech_onboarding_notes.md#C04"}, {"req_id": "OBJ-03", "category": "Objective", "statement": "Reduce onboarding support tickets by 40% within 90 days of launch.", "priority": "High", "citation": "fintech_onboarding_notes.md#C05"}], "frs": [{"req_id": "FR-01", "category": "FR", "statement": "Every automated onboarding approval must be backed by a documented risk rule and weekly sample audit.", "priority": "High", "citation": "compliance_policy.md#C04"}, {"req_id": "FR-02", "category": "FR", "statement": "External vendor outages longer than 30 minutes must trigger an automatic fallback manual review queue.", "priority": "High", "citation": "compliance_policy.md#C05"}, {"req_id": "FR-03", "category": "FR", "statement": "Standard enterprise SLA for KYC document review is 24 business hours.", "priority": "Low", "citation": "compliance_policy.md#C06"}, {"req_id": "FR-04", "category": "FR", "statement": "Escalations beyond 48 hours must notify the VP Operations and assigned Compliance Reviewer.", "priority": "High", "citation": "compliance_policy.md#C07"}, {"req_id": "FR-05", "category": "FR", "statement": "Weekly steering committee reviews require an updated RAID log and milestone burn-up chart every Friday.", "priority": "Low", "citation": "compliance_policy.md#C08"}, {"req_id": "FR-06", "category": "FR", "statement": "Customers must be able to upload KYC verification documents directly through a guided checklist wizard.", "priority": "High", "citation": "fintech_onboarding_notes.md#C06"}, {"req_id": "FR-07", "category": "FR", "statement": "The system shall automatically send email and Slack reminders when a required document is pending for more than 48 hours.", "priority": "High", "citation": "fintech_onboarding_notes.md#C07"}, {"req_id": "FR-08", "category": "FR", "statement": "Ops analysts need a unified status dashboard showing each account's stage, owner, blocker reason, and SLA countdown.", "priority": "Medium", "citation": "fintech_onboarding_notes.md#C08"}, {"req_id": "FR-09", "category": "FR", "statement": "Role-based access control must separate Customer Admin, Ops Analyst, and Compliance Reviewer permissions.", "priority": "High", "citation": "fintech_onboarding_notes.md#C09"}], "nfrs": [{"req_id": "NFR-01", "category": "NFR", "statement": "Sensitive customer records including KYC passports and tax IDs must be stored exclusively in encrypted regional vaults.", "priority": "High", "citation": "compliance_policy.md#C03"}, {"req_id": "NFR-02", "category": "NFR", "statement": "All uploaded KYC documents must be encrypted at rest using AES-256 and in transit via TLS 1.3.", "priority": "High", "citation": "fintech_onboarding_notes.md#C10"}, {"req_id": "NFR-03", "category": "NFR", "statement": "The portal must maintain 99.9% uptime during business hours across US and EMEA time zones.", "priority": "High", "citation": "fintech_onboarding_notes.md#C11"}, {"req_id": "NFR-04", "category": "NFR", "statement": "Audit logs must retain every document approval, rejection, and override action for 7 years.", "priority": "High", "citation": "fintech_onboarding_notes.md#C12"}], "raid": [{"raid_id": "RAID-01", "item_type": "Risk", "description": "Third-party KYC verification vendor API may experience rate limits during end-of-quarter onboarding spikes.", "severity": "High", "citation": "fintech_onboarding_notes.md#C13"}, {"raid_id": "RAID-02", "item_type": "Risk", "description": "Legacy CRM data mapping errors could delay migration of active mid-market cohorts.", "severity": "High", "citation": "fintech_onboarding_notes.md#C14"}, {"raid_id": "RAID-03", "item_type": "Dependency", "description": "Identity team must deliver SSO SAML 2.0 integration before UAT starts on March 1, 2027.", "severity": "High", "citation": "fintech_onboarding_notes.md#C15"}, {"raid_id": "RAID-04", "item_type": "Assumption", "description": "Customers provide accurate corporate tax IDs prior to submitting the checklist.", "severity": "Medium", "citation": "fintech_onboarding_notes.md#C16"}, {"raid_id": "RAID-05", "item_type": "Issue", "description": "Current staging environment lacks anonymized production-like KYC test files.", "severity": "Medium", "citation": "fintech_onboarding_notes.md#C17"}], "conflicts": [{"conflict_id": "CF-01", "topic": "Compliance Sign-Off Policy", "position_a": "Carlos Mendez requested launching without mandatory manual compliance sign-off for accounts under $10k ACV to speed onboarding. [fintech_onboarding_notes.md#C19]", "position_b": "Priya Rao insisted that every single account regardless of ACV must require manual compliance sign-off before activation. [fintech_onboarding_notes.md#C20]", "recommendation": "Escalate to Steering Committee to define a risk-tiered approval matrix (e.g., automated checks for low-risk accounts + weekly sample audit per policy)."}], "raci": [{"deliverable": "Business Requirements Document (BRD)", "sponsor": "A", "product": "C", "ba_pm": "R", "compliance": "C", "engineering": "I"}, {"deliverable": "Compliance & Security Controls", "sponsor": "I", "product": "C", "ba_pm": "I", "compliance": "A/R", "engineering": "C"}, {"deliverable": "Technical Architecture & SAML SSO", "sponsor": "I", "product": "I", "ba_pm": "C", "compliance": "C", "engineering": "A/R"}, {"deliverable": "UAT Sign-Off & Go-Live Readiness", "sponsor": "A", "product": "R", "ba_pm": "R", "compliance": "C", "engineering": "C"}]};
+function show(tab, btn) {
+  document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const el = document.getElementById('content');
+  if (tab === 'brd') {
+    el.innerHTML = `<div class="card"><h3>Business Objectives</h3><ul>${D.objectives.map(x=>`<li><strong>${x.req_id}:</strong> ${x.statement} <span class="badge">${x.citation}</span></li>`).join('')}</ul></div>` +
+      `<div class="card"><h3>Functional Requirements (${D.frs.length})</h3><ul>${D.frs.map(x=>`<li><strong>${x.req_id} (${x.priority}):</strong> ${x.statement} <span class="badge">${x.citation}</span></li>`).join('')}</ul></div>` +
+      `<div class="card"><h3>Non-Functional Requirements (${D.nfrs.length})</h3><ul>${D.nfrs.map(x=>`<li><strong>${x.req_id}:</strong> ${x.statement} <span class="badge">${x.citation}</span></li>`).join('')}</ul></div>`;
+  } else if (tab === 'raid') {
+    el.innerHTML = `<div class="card"><h3>RAID Log</h3><table><thead><tr><th>ID</th><th>Type</th><th>Severity</th><th>Description</th><th>Citation</th></tr></thead><tbody>${D.raid.map(r=>`<tr><td>${r.raid_id}</td><td>${r.item_type}</td><td>${r.severity}</td><td>${r.description}</td><td><code>${r.citation}</code></td></tr>`).join('')}</tbody></table></div>`;
+  } else if (tab === 'conflicts') {
+    el.innerHTML = D.conflicts.map(c=>`<div class="alert"><strong>${c.conflict_id} — ${c.topic}</strong><p><b>Position A:</b> ${c.position_a}</p><p><b>Position B:</b> ${c.position_b}</p><p><b>Recommended Resolution:</b> ${c.recommendation}</p></div>`).join('');
+  } else {
+    el.innerHTML = `<div class="card"><h3>RACI Matrix</h3><table><thead><tr><th>Deliverable</th><th>Sponsor</th><th>Product</th><th>BA/PM</th><th>Compliance</th><th>Engineering</th></tr></thead><tbody>${D.raci.map(r=>`<tr><td>${r.deliverable}</td><td>${r.sponsor}</td><td>${r.product}</td><td>${r.ba_pm}</td><td>${r.compliance}</td><td>${r.engineering}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+}
+show('brd', document.querySelector('button'));
+</script>
+</body>
+</html>

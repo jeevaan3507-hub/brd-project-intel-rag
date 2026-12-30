@@ -1,0 +1,56 @@
+Issue Type,Key,Summary,Description,Priority,Labels
+
+Story,US-01,"Compliance Reviewer: As a Compliance Reviewer, I want onboarding approval must be backed by a documen","As a Compliance Reviewer, I want onboarding approval must be backed by a documented risk rule and weekly sample audit, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Compliance Reviewer, when they perform the workflow step, then the system satisfies: ""Every automated onboarding approval must be backed by a documented risk rule and weekly sample audit."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",High,brd-generated
+
+Story,US-02,"Enterprise Customer: As a Enterprise Customer, I want external vendor outages longer than 30 minutes ","As a Enterprise Customer, I want external vendor outages longer than 30 minutes must trigger an automatic fallback manual review queue, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Enterprise Customer, when they perform the workflow step, then the system satisfies: ""External vendor outages longer than 30 minutes must trigger an automatic fallback manual review queue."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",High,brd-generated
+
+Story,US-03,"Enterprise Customer: As a Enterprise Customer, I want standard enterprise SLA for KYC document review","As a Enterprise Customer, I want standard enterprise SLA for KYC document review is 24 business hours, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Enterprise Customer, when they perform the workflow step, then the system satisfies: ""Standard enterprise SLA for KYC document review is 24 business hours."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",Low,brd-generated
+
+Story,US-04,"Compliance Reviewer: As a Compliance Reviewer, I want escalations beyond 48 hours must notify the VP ","As a Compliance Reviewer, I want escalations beyond 48 hours must notify the VP Operations and assigned Compliance Reviewer, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Compliance Reviewer, when they perform the workflow step, then the system satisfies: ""Escalations beyond 48 hours must notify the VP Operations and assigned Compliance Reviewer."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",High,brd-generated
+
+Story,US-05,"Enterprise Customer: As a Enterprise Customer, I want weekly steering committee reviews require an up","As a Enterprise Customer, I want weekly steering committee reviews require an updated RAID log and milestone burn-up chart every Friday, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Enterprise Customer, when they perform the workflow step, then the system satisfies: ""Weekly steering committee reviews require an updated RAID log and milestone burn-up chart every Friday."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",Low,brd-generated
+
+Story,US-06,"Enterprise Customer: As a Enterprise Customer, I want must be able to upload KYC verification documen","As a Enterprise Customer, I want must be able to upload KYC verification documents directly through a guided checklist wizard, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Enterprise Customer, when they perform the workflow step, then the system satisfies: ""Customers must be able to upload KYC verification documents directly through a guided checklist wizard."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",High,brd-generated
+
+Story,US-07,"Enterprise Customer: As a Enterprise Customer, I want shall automatically send email and Slack remind","As a Enterprise Customer, I want shall automatically send email and Slack reminders when a required document is pending for more than 48 hours, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Enterprise Customer, when they perform the workflow step, then the system satisfies: ""The system shall automatically send email and Slack reminders when a required document is pending for more than 48 hours."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",High,brd-generated
+
+Story,US-08,"Ops Analyst: As a Ops Analyst, I want need a unified status dashboard showing each account's ","As a Ops Analyst, I want need a unified status dashboard showing each account's stage, owner, blocker reason, and SLA countdown, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Ops Analyst, when they perform the workflow step, then the system satisfies: ""Ops analysts need a unified status dashboard showing each account's stage, owner, blocker reason, and SLA countdown."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",Medium,brd-generated
+
+Story,US-09,"Compliance Reviewer: As a Compliance Reviewer, I want role-based access control must separate Custome","As a Compliance Reviewer, I want role-based access control must separate Customer Admin, Ops Analyst, and Compliance Reviewer permissions, so that operational efficiency and compliance targets are met.
+
+Acceptance Criteria:
+- Given an authenticated Compliance Reviewer, when they perform the workflow step, then the system satisfies: ""Role-based access control must separate Customer Admin, Ops Analyst, and Compliance Reviewer permissions."".
+- Given invalid or incomplete input, when submitted, then a clear validation message is logged and shown.",High,brd-generated
+
